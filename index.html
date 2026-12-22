@@ -91,8 +91,8 @@
 <body class="bg-slate-50 text-slate-900 dark:bg-zinc-950 dark:text-zinc-100 min-h-screen transition-colors duration-200 flex flex-col">
 
   <!-- TOAST / NOTIFICA -->
-  <div id="toast" class="fixed bottom-20 md:bottom-6 right-4 left-4 md:left-auto z-[9999] hidden">
-    <div id="toast-inner" class="mx-auto md:mx-0 max-w-sm rounded-xl px-4 py-3 text-sm font-medium shadow-xl border flex items-center gap-2.5 bg-white dark:bg-zinc-900 border-slate-200 dark:border-zinc-700 text-slate-800 dark:text-zinc-100">
+  <div id="toast" class="fixed bottom-20 lg:bottom-6 right-4 left-4 lg:left-auto z-[9999] hidden">
+    <div id="toast-inner" class="mx-auto lg:mx-0 max-w-sm rounded-xl px-4 py-3 text-sm font-medium shadow-xl border flex items-center gap-2.5 bg-white dark:bg-zinc-900 border-slate-200 dark:border-zinc-700 text-slate-800 dark:text-zinc-100">
       <span id="toast-icon" class="text-base">✅</span>
       <span id="toast-message">Operazione completata</span>
     </div>
@@ -114,15 +114,12 @@
     </div>
   </div>
 
-  <!-- MODALE LOGIN / REGISTRAZIONE FIREBASE AUTH -->
+  <!-- MODALE LOGIN / REGISTRAZIONE (obbligatoria all'avvio, si chiude dopo l'accesso) -->
   <div id="auth-modal" class="fixed inset-0 z-[9997] hidden items-center justify-center bg-black/55 backdrop-blur-sm p-4">
     <div class="w-full max-w-md rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 shadow-2xl p-6 space-y-5">
-      <div class="flex items-start justify-between gap-3">
-        <div>
-          <h3 id="auth-modal-title" class="text-xl font-extrabold text-slate-900 dark:text-white">Accedi a Stepify</h3>
-          <p class="text-xs text-slate-500 dark:text-zinc-400 mt-1">Sincronizza le tue passeggiate in modo privato su Firebase.</p>
-        </div>
-        <button type="button" onclick="closeAuthModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white transition">✕</button>
+      <div>
+        <h3 id="auth-modal-title" class="text-xl font-extrabold text-slate-900 dark:text-white">Accedi a Stepify</h3>
+        <p class="text-xs text-slate-500 dark:text-zinc-400 mt-1">Accedi o crea un account per sincronizzare le tue passeggiate in modo privato.</p>
       </div>
 
       <div class="grid grid-cols-2 gap-1 bg-slate-100 dark:bg-zinc-800 p-1 rounded-xl text-xs font-bold">
@@ -146,11 +143,11 @@
     </div>
   </div>
 
-  <!-- HEADER SUPERIORE -->
+  <!-- HEADER SUPERIORE (tag correttamente chiusi, niente più sfondo gigante) -->
   <header class="sticky top-0 z-40 bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md border-b border-slate-200 dark:border-zinc-800">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <!-- Logo Stepify con icon.png e fallback SVG -->
-      <button type="button" onclick="switchTab('dashboard')" class="flex items-center gap-2.5 group focus:outline-none">
+      <button type="button" onclick="switchTab('dashboard')" class="flex items-center gap-2.5 group focus:outline-none shrink-0">
         <div class="w-9 h-9 rounded-xl bg-strava flex items-center justify-center shadow-sm shadow-orange-500/30 group-hover:bg-strava-hover transition overflow-hidden relative">
           <img
             src="./icon.png"
@@ -169,8 +166,8 @@
         </div>
       </button>
 
-      <!-- Navigazione Desktop -->
-      <nav class="hidden md:flex items-center gap-1 bg-slate-100 dark:bg-zinc-900 p-1 rounded-xl border border-slate-200/70 dark:border-zinc-800">
+      <!-- Navigazione Desktop (da lg in su; sotto si usa la barra in basso) -->
+      <nav class="hidden lg:flex items-center gap-1 bg-slate-100 dark:bg-zinc-900 p-1 rounded-xl border border-slate-200/70 dark:border-zinc-800">
         <button data-nav="dashboard" onclick="switchTab('dashboard')" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition">
           Archivio
         </button>
@@ -182,13 +179,16 @@
         </button>
         <button data-nav="settings" onclick="switchTab('settings')" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition">
           Impostazioni
+        </button>
+      </nav>
+
       <!-- Azioni a destra: Stato Firebase + Auth + Toggle Tema -->
-      <div class="flex items-center gap-2">
-        <span id="fb-header-badge" onclick="switchTab('settings')" title="Stato sincronizzazione Firebase" class="cursor-pointer hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-zinc-900 text-slate-600 dark:text-zinc-400 border border-slate-200 dark:border-zinc-800">
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="fb-header-badge" onclick="switchTab('settings')" title="Stato sincronizzazione Firebase" class="cursor-pointer hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-zinc-900 text-slate-600 dark:text-zinc-400 border border-slate-200 dark:border-zinc-800">
           <span id="fb-header-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
           <span id="fb-header-text">Locale</span>
         </span>
-        <button id="auth-header-btn" type="button" onclick="openAuthModal()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-zinc-900 hover:bg-slate-200 dark:hover:bg-zinc-800 text-slate-800 dark:text-zinc-100 border border-slate-200 dark:border-zinc-800 transition max-w-[160px] truncate">
+        <button id="auth-header-btn" type="button" onclick="openAuthModal()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-zinc-900 hover:bg-slate-200 dark:hover:bg-zinc-800 text-slate-800 dark:text-zinc-100 border border-slate-200 dark:border-zinc-800 transition max-w-[120px] truncate">
           Accedi
         </button>
         <button id="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Cambia tema" class="p-2.5 rounded-xl bg-slate-100 dark:bg-zinc-900 hover:bg-slate-200 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-200 border border-slate-200 dark:border-zinc-800 transition">
@@ -206,7 +206,7 @@
   </header>
 
   <!-- CONTENUTO PRINCIPALE -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 pb-24 md:pb-10">
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 pb-24 lg:pb-10">
 
     <!-- ==================== TAB 1: DASHBOARD / ARCHIVIO ==================== -->
     <section id="tab-dashboard" class="tab-panel space-y-6">
@@ -473,7 +473,7 @@
     <section id="tab-settings" class="tab-panel hidden space-y-6">
       <div>
         <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">Impostazioni & Backup</h1>
-        <p class="text-sm text-slate-500 dark:text-zinc-400 mt-1">Gestisci aspetto, esportazione/importazione JSON e sincronizzazione cloud con Firebase.</p>
+        <p class="text-sm text-slate-500 dark:text-zinc-400 mt-1">Gestisci aspetto, esportazione/importazione JSON e il tuo account cloud.</p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -533,14 +533,14 @@
         </div>
       </div>
 
-      <!-- Sincronizzazione Firebase Realtime Database -->
+      <!-- Account & Sincronizzazione Firebase (config nel codice, niente campi da compilare) -->
       <div class="rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 p-5 sm:p-6 shadow-sm space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 class="text-base font-bold text-slate-900 dark:text-white">Autenticazione & Firebase Realtime Database</h2>
+            <h2 class="text-base font-bold text-slate-900 dark:text-white">Account & Sincronizzazione Cloud</h2>
             <p class="text-xs text-slate-500 dark:text-zinc-400 mt-1">
-              Posiziona <code class="px-1 py-0.5 rounded bg-slate-100 dark:bg-zinc-800">icon.png</code> nella stessa cartella di questo file su GitHub Pages.
-              Dopo aver creato il tuo account Email/Password in Firebase, puoi disabilitare le nuove registrazioni nella Console Firebase.
+              La configurazione Firebase è inclusa nel codice dell'app. Le tue passeggiate vengono salvate in privato nel percorso
+              <code class="px-1 py-0.5 rounded bg-slate-100 dark:bg-zinc-800">users/&lt;uid&gt;/walks</code> del Realtime Database.
             </p>
           </div>
           <span id="fb-status-badge" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 self-start sm:self-auto">
@@ -565,33 +565,7 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="md:col-span-2">
-            <label for="fb-config-json" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400 mb-1.5">Configurazione Firebase (JSON)</label>
-            <textarea id="fb-config-json" rows="6" placeholder='{
-  "apiKey": "...",
-  "authDomain": "...",
-  "databaseURL": "https://tuo-progetto-default-rtdb.europe-west1.firebasedatabase.app",
-  "projectId": "...",
-  "storageBucket": "...",
-  "messagingSenderId": "...",
-  "appId": "..."
-}' class="w-full p-3.5 rounded-xl bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-strava/50 focus:border-strava"></textarea>
-          </div>
-          <div class="md:col-span-2">
-            <label for="fb-path" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400 mb-1.5">Percorso nodo Realtime Database</label>
-            <input id="fb-path" type="text" value="stepify/walks" placeholder="stepify/walks" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-strava/50 focus:border-strava" />
-          </div>
-        </div>
-
         <div class="flex flex-wrap gap-2.5">
-          <button type="button" onclick="saveFirebaseConfig()" class="px-4 py-2.5 rounded-xl bg-strava hover:bg-strava-hover text-white text-sm font-semibold transition">
-            Salva configurazione
-          </button>
-          <button type="button" onclick="removeFirebaseConfig()" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-zinc-800 hover:bg-slate-200 dark:hover:bg-zinc-700 text-slate-700 dark:text-zinc-200 text-sm font-semibold transition">
-            Rimuovi Firebase
-          </button>
-          <div class="flex-1 hidden sm:block"></div>
           <button type="button" onclick="pullFromFirebase()" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition">
             Carica da Firebase
           </button>
@@ -603,8 +577,8 @@
     </section>
   </main>
 
-  <!-- NAVIGAZIONE INFERIORE MOBILE -->
-  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-md border-t border-slate-200 dark:border-zinc-800 px-2 py-1.5 grid grid-cols-4 gap-1">
+  <!-- NAVIGAZIONE INFERIORE MOBILE/TABLET (fino a lg) -->
+  <nav class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-md border-t border-slate-200 dark:border-zinc-800 px-2 py-1.5 grid grid-cols-4 gap-1">
     <button data-nav="dashboard" onclick="switchTab('dashboard')" class="nav-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold transition">
       <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
       Archivio
@@ -626,12 +600,27 @@
   <!-- JAVASCRIPT PRINCIPALE -->
   <script>
     /*************************************************************************
+     * CONFIGURAZIONE FIREBASE (COMPILA QUI UNA VOLTA SOLA)
+     * La trovi in: Console Firebase → Impostazioni progetto → Le tue app →
+     * App Web → Configurazione SDK. Deve includere databaseURL del
+     * Realtime Database (non Firestore!).
+     *************************************************************************/
+    const FIREBASE_CONFIG = {
+      apiKey: "INCOLLA_LA_TUA_API_KEY",
+      authDomain: "tuo-progetto.firebaseapp.com",
+      databaseURL: "https://tuo-progetto-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "tuo-progetto",
+      storageBucket: "tuo-progetto.appspot.com",
+      messagingSenderId: "000000000000",
+      appId: "1:000000000000:web:xxxxxxxxxxxxxxxx"
+    };
+
+    /*************************************************************************
      * COSTANTI E STATO GLOBALE
      *************************************************************************/
     const STORAGE_KEY_WALKS = 'stepify_walks_v1';
     const STORAGE_KEY_SAMPLE_FLAG = 'stepify_has_sample_v1';
     const STORAGE_KEY_THEME = 'stepify_theme_v1';
-    const STORAGE_KEY_FB = 'stepify_firebase_config_v1';
 
     const TILE_LIGHT = 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
     const TILE_DARK  = 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
@@ -658,7 +647,6 @@
     // Firebase
     let fbDb = null;
     let fbAuth = null;
-    let fbConfigObj = null;
     let currentUser = null;
     let authMode = 'login';
 
@@ -871,7 +859,7 @@
     function saveWalksToStorage(syncCloud = true) {
       try {
         localStorage.setItem(STORAGE_KEY_WALKS, JSON.stringify(walks));
-        if (syncCloud && fbDb) {
+        if (syncCloud && fbDb && currentUser) {
           pushToFirebase(true);
         }
       } catch (err) {
@@ -1499,13 +1487,19 @@
     }
 
     /*************************************************************************
-     * FIREBASE AUTH + REALTIME DATABASE (OPZIONALE)
+     * FIREBASE AUTH + REALTIME DATABASE (config nel codice)
      *************************************************************************/
+    function isFirebaseConfigured() {
+      return FIREBASE_CONFIG &&
+        typeof FIREBASE_CONFIG.apiKey === 'string' &&
+        !FIREBASE_CONFIG.apiKey.startsWith('INCOLLA') &&
+        typeof FIREBASE_CONFIG.databaseURL === 'string' &&
+        FIREBASE_CONFIG.databaseURL.startsWith('https://');
+    }
+
     function getUserWalksPath() {
-      if (currentUser && currentUser.uid) {
-        return `users/${currentUser.uid}/walks`;
-      }
-      return (fbConfigObj && fbConfigObj.path) || 'stepify/walks';
+      // Percorso privato per utente: users/<uid>/walks
+      return currentUser ? `users/${currentUser.uid}/walks` : null;
     }
 
     function openAuthModal(mode = 'login') {
@@ -1514,8 +1508,7 @@
         return;
       }
       if (!fbAuth) {
-        showToast('Configura prima Firebase nella scheda Impostazioni', '⚠️');
-        switchTab('settings');
+        showToast('Firebase non configurato: compila FIREBASE_CONFIG nel codice', '⚠️');
         return;
       }
       setAuthMode(mode);
@@ -1575,6 +1568,7 @@
       try {
         await fbAuth.signOut();
         showToast('Disconnesso da Firebase', '👋');
+        // La modale di login riappare tramite onAuthStateChanged
       } catch (err) {
         console.error('Errore logout:', err);
         showToast('Errore durante il logout', '⚠️');
@@ -1602,24 +1596,6 @@
       }
     }
 
-    function loadFirebaseConfig() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY_FB);
-        if (!raw) return;
-        const saved = JSON.parse(raw);
-        if (saved && saved.config && saved.config.databaseURL) {
-          fbConfigObj = saved;
-          document.getElementById('fb-config-json').value = JSON.stringify(saved.config, null, 2);
-          document.getElementById('fb-path').value = saved.path || 'stepify/walks';
-          initFirebaseApp(saved.config);
-        }
-      } catch (err) {
-        console.warn('Configurazione Firebase locale non valida:', err);
-      }
-      renderFirebaseStatus();
-      updateAuthUI();
-    }
-
     function initFirebaseApp(config) {
       try {
         if (!window.firebase) return false;
@@ -1634,7 +1610,12 @@
           updateAuthUI();
           renderFirebaseStatus();
           if (currentUser) {
+            // Sessione attiva (o appena effettuata): chiudi la modale e sincronizza
+            closeAuthModal();
             pullFromFirebase(true);
+          } else {
+            // Non autenticato: mostra la schermata di accesso obbligatoria
+            openAuthModal('login');
           }
         });
         return true;
@@ -1652,13 +1633,13 @@
       const hDot = document.getElementById('fb-header-dot');
       const hText = document.getElementById('fb-header-text');
 
-      if (fbDb && fbConfigObj && currentUser) {
+      if (fbDb && currentUser) {
         const path = getUserWalksPath();
         dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
         text.textContent = `Connesso (${path})`;
         hDot.className = 'w-2 h-2 rounded-full bg-emerald-500';
         hText.textContent = 'Cloud OK';
-      } else if (fbDb && fbConfigObj) {
+      } else if (fbDb) {
         dot.className = 'w-2 h-2 rounded-full bg-amber-500';
         text.textContent = 'Configurato (effettua il login)';
         hDot.className = 'w-2 h-2 rounded-full bg-amber-500';
@@ -1671,53 +1652,17 @@
       }
     }
 
-    function saveFirebaseConfig() {
-      const rawJson = document.getElementById('fb-config-json').value.trim();
-      const path = (document.getElementById('fb-path').value || 'stepify/walks').trim();
-      if (!rawJson) {
-        showToast('Incolla la configurazione JSON di Firebase', '⚠️');
-        return;
-      }
-      try {
-        const config = JSON.parse(rawJson);
-        if (!config.databaseURL) {
-          showToast('Manca il campo databaseURL nel JSON', '⚠️');
-          return;
-        }
-        fbConfigObj = { config, path };
-        localStorage.setItem(STORAGE_KEY_FB, JSON.stringify(fbConfigObj));
-        initFirebaseApp(config);
-        renderFirebaseStatus();
-        showToast('Configurazione Firebase salvata!', '☁️');
-      } catch (err) {
-        showToast('JSON Firebase non valido', '⚠️');
-      }
-    }
-
-    function removeFirebaseConfig() {
-      localStorage.removeItem(STORAGE_KEY_FB);
-      fbConfigObj = null;
-      fbDb = null;
-      fbAuth = null;
-      currentUser = null;
-      document.getElementById('fb-config-json').value = '';
-      updateAuthUI();
-      renderFirebaseStatus();
-      showToast('Firebase scollegato (modalità locale)', 'ℹ️');
-    }
-
     async function pushToFirebase(silent = false) {
-      if (!fbDb || !fbConfigObj) {
-        if (!silent) showToast('Configura prima Firebase', '⚠️');
+      if (!fbDb) {
+        if (!silent) showToast('Firebase non configurato nel codice', '⚠️');
         return;
       }
       if (!currentUser) {
-        if (!silent) showToast('Effettua prima il login con Email/Password', '⚠️');
+        if (!silent) showToast('Effettua prima il login', '⚠️');
         return;
       }
       try {
-        const path = getUserWalksPath();
-        await fbDb.ref(path).set(walks);
+        await fbDb.ref(getUserWalksPath()).set(walks);
         if (!silent) showToast('Dati salvati su Firebase!', '☁️');
       } catch (err) {
         console.error('Errore salvataggio Firebase:', err);
@@ -1726,25 +1671,28 @@
     }
 
     async function pullFromFirebase(silent = false) {
-      if (!fbDb || !fbConfigObj) {
-        if (!silent) showToast('Configura prima Firebase', '⚠️');
+      if (!fbDb) {
+        if (!silent) showToast('Firebase non configurato nel codice', '⚠️');
         return;
       }
       if (!currentUser) {
-        if (!silent) showToast('Effettua prima il login con Email/Password', '⚠️');
+        if (!silent) showToast('Effettua prima il login', '⚠️');
         return;
       }
       try {
-        const path = getUserWalksPath();
-        const snap = await fbDb.ref(path).once('value');
+        const snap = await fbDb.ref(getUserWalksPath()).once('value');
         const val = snap.val();
         if (val) {
           walks = Array.isArray(val) ? val : Object.values(val);
           saveWalksToStorage(false);
           renderDashboard();
           if (!silent) showToast(`Caricate ${walks.length} passeggiate da Firebase`, '☁️');
-        } else if (!silent) {
-          showToast('Nessun dato trovato su Firebase', 'ℹ️');
+        } else {
+          // Cloud vuoto: se ho dati reali in locale, faccio il primo upload automatico
+          if (walks.some((w) => !w.isSample)) {
+            await pushToFirebase(true);
+          }
+          if (!silent) showToast('Nessun dato su Firebase: archivio locale mantenuto', 'ℹ️');
         }
       } catch (err) {
         console.error('Errore lettura Firebase:', err);
@@ -1758,7 +1706,17 @@
     window.addEventListener('DOMContentLoaded', () => {
       initTheme();
       loadWalksFromStorage();
-      loadFirebaseConfig();
+
+      if (isFirebaseConfigured()) {
+        const ok = initFirebaseApp(FIREBASE_CONFIG);
+        // Mostra subito la schermata di accesso; si chiude da sola se la sessione è già attiva
+        if (ok) openAuthModal('login');
+      } else {
+        console.warn('Stepify: compila FIREBASE_CONFIG nel codice per attivare il cloud. Modalità solo locale.');
+      }
+
+      renderFirebaseStatus();
+      updateAuthUI();
       switchTab('dashboard');
     });
   </script>
