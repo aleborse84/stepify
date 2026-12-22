@@ -379,7 +379,7 @@
 
           <div class="mt-3 flex items-center justify-between text-xs text-slate-500 dark:text-zinc-400">
             <span id="form-coords-display">Nessun pin selezionato</span>
-            <span class="font-mono opacity-75">Leaflet · CartoDB</span>
+            <span class="font-mono opacity-75">Leaflet · Esri</span>
           </div>
         </div>
       </form>
@@ -622,9 +622,9 @@
     const STORAGE_KEY_SAMPLE_FLAG = 'stepify_has_sample_v1';
     const STORAGE_KEY_THEME = 'stepify_theme_v1';
 
-    const TILE_LIGHT = 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
-    const TILE_DARK  = 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
-    const TILE_ATTR  = '&copy; OpenStreetMap &copy; CARTO';
+    const TILE_LIGHT = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}';
+    const TILE_DARK  = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}';
+    const TILE_ATTR  = 'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors';
 
     // Coordinate iniziali di default (Veneto / Vicenza)
     const DEFAULT_CENTER = [45.5455, 11.5354];
@@ -1088,7 +1088,7 @@
           formMap = L.map('form-map').setView(DEFAULT_CENTER, 10);
           formTileLayer = L.tileLayer(isDarkMode() ? TILE_DARK : TILE_LIGHT, {
             attribution: TILE_ATTR,
-            maxZoom: 19
+            maxZoom: 19, maxNativeZoom: 16
           }).addTo(formMap);
 
           formMap.on('click', (e) => {
